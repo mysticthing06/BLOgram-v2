@@ -1,0 +1,46 @@
+{
+  "name": "blogram",
+  "productName": "BLOgram",
+  "version": "1.0.0",
+  "description": "BLOgram - Gorsel sema, akis diyagrami ve iliski haritasi editoru",
+  "main": "main.js",
+  "author": "BLOgram",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.blogram.app",
+    "productName": "BLOgram",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "BLOgram.exe",
+      "unicode": true
+    }
+  }
+}
